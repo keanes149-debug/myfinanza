@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Novara · IA en barberías</title>
+<style>
+  @font-face { font-family: "DM Sans"; src: url("DMSans.ttf"); font-weight: 100 1000; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #3a4858; }
+  canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #ui { position: absolute; inset: 0; font-family: "DM Sans", sans-serif; }
+  .abs { position: absolute; left: 0; top: 0; }
+  .oculto { display: none !important; }
+
+  /* etiquetas de zona (como "MESA 01 · OCUPADA") */
+  .chip { position: absolute; left: 0; top: 0; white-space: nowrap; color: #fff; background: #15181d;
+          border: 3px solid #e5484d; border-radius: 12px; padding: 5px 15px 6px; font-weight: 700;
+          font-size: 29px; letter-spacing: .4px; box-shadow: 0 6px 14px rgba(0,0,0,.28); }
+  .estado { position: absolute; left: 0; top: 0; white-space: nowrap; color: #fff; background: #0f766e;
+            border-radius: 9px; padding: 4px 13px 5px; font-weight: 800; font-size: 23px; letter-spacing: .6px; }
+  .reloj { position: absolute; left: 0; top: 0; color: #fff; font-weight: 800; font-size: 66px;
+           -webkit-text-stroke: 9px #15181d; paint-order: stroke fill; letter-spacing: 1px; }
+
+  /* tarjeta de alerta (toast) */
+  .toast { position: absolute; left: 54px; top: 1228px; width: 972px; height: 156px; box-sizing: border-box;
+           background: rgba(14,18,25,.95); border: 2px solid rgba(255,255,255,.07); border-radius: 26px;
+           box-shadow: 0 22px 44px rgba(0,0,0,.38); display: flex; align-items: center; gap: 26px; padding: 0 34px; overflow: hidden; }
+  .toast .franja { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; }
+  .toast .ico { width: 86px; height: 86px; flex: none; }
+  .toast .tit { color: #fff; font-weight: 800; font-size: 39px; letter-spacing: .3px; }
+  .toast .sub { color: #aeb8c4; font-weight: 500; font-size: 30px; margin-top: 4px; }
+  .toast .marca { position: absolute; right: 24px; top: 14px; color: #3ecf8e; font-weight: 800; font-size: 19px; letter-spacing: 2px; }
+
+  /* tarjeta de chat flotante */
+  .chat { position: absolute; left: 70px; top: 104px; width: 940px; box-sizing: border-box; background: #efeae0;
+          border-radius: 30px; box-shadow: 0 22px 48px rgba(0,0,0,.34); overflow: hidden; }
+  .chat .cab { background: #1f6b48; color: #fff; display: flex; align-items: center; gap: 20px; padding: 18px 26px; }
+  .chat .av { width: 64px; height: 64px; border-radius: 50%; background: #e1efe6; display: grid; place-items: center; }
+  .chat .nom { font-size: 36px; font-weight: 700; line-height: 1.1; }
+  .chat .est { font-size: 27px; color: #cde6d6; }
+  .chat .cuerpo { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .bur { max-width: 700px; font-size: 36px; line-height: 1.28; color: #1c231f; padding: 14px 22px 16px; border-radius: 26px;
+         box-shadow: 0 3px 6px rgba(0,0,0,.08); transform-origin: left top; }
+  .bur.izq { background: #fff; align-self: flex-start; border-top-left-radius: 6px; }
+  .bur.der { background: #d9f2e2; align-self: flex-end; border-top-right-radius: 6px; transform-origin: right top; }
+  .bur .crono { display: inline-block; margin-left: 14px; font-size: 26px; font-weight: 800; padding: 3px 12px; border-radius: 10px;
+                background: #e5484d; color: #fff; vertical-align: 4px; }
+  .bur .crono.ok { background: #1f9d5b; }
+  .tipeo { display: flex; gap: 10px; padding: 22px 26px; }
+  .tipeo i { width: 14px; height: 14px; border-radius: 50%; background: #8a958f; display: block; }
+
+  /* subtitulos palabra por palabra */
+  #sub { position: absolute; left: 0; width: 1080px; top: 1478px; text-align: center; }
+  #sub span { display: inline-block; color: #fff; font-weight: 800; font-size: 88px; letter-spacing: .5px;
+              -webkit-text-stroke: 13px #0b0d10; paint-order: stroke fill; text-shadow: 0 7px 0 rgba(0,0,0,.35); }
+
+  /* camara de seguridad */
+  .caja { position: absolute; left: 0; top: 0; border: 5px solid #f4d03f; box-sizing: border-box; }
+  .caja .lab { position: absolute; left: -5px; bottom: calc(100% + 4px); white-space: nowrap; font: 700 34px "DejaVu Sans Mono", "Liberation Mono", monospace;
+               padding: 0 8px; background: rgba(0,0,0,.55); }
+  .caja .grande { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); text-align: center; color: #fff;
+                  font: 800 96px "DM Sans"; -webkit-text-stroke: 10px rgba(0,0,0,.55); paint-order: stroke fill; line-height: .95; }
+  .caja .grande small { display: block; font-size: 58px; }
+  #hud { position: absolute; left: 40px; top: 262px; right: 40px; font: 700 30px "DejaVu Sans Mono", monospace; color: #fff;
+         text-shadow: 0 2px 4px #000; display: flex; justify-content: space-between; }
+  #hud .rec { color: #ff4d4d; }
+
+  /* tablero */
+  .leyenda { position: absolute; left: 0; top: 0; display: flex; gap: 18px; }
+  .leyenda span { font-weight: 800; font-size: 28px; color: #fff; padding: 6px 16px; border-radius: 10px; }
+  .hora { position: absolute; left: 0; top: 0; color: #dbe5ee; font-weight: 700; font-size: 24px; }
+  .fila { position: absolute; left: 0; top: 0; color: #fff; font-weight: 800; font-size: 26px; text-shadow: 0 2px 4px rgba(0,0,0,.45); white-space: nowrap; }
+  .globo { position: absolute; left: 0; top: 0; white-space: nowrap; background: #fff; color: #1c231f; font-size: 30px; font-weight: 600;
+           padding: 10px 18px 12px; border-radius: 22px; border-bottom-left-radius: 6px; box-shadow: 0 10px 22px rgba(0,0,0,.3); }
+
+  /* placa final */
+  #placa { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, #173326 0%, #0c1410 62%);
+           display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+  #placa .nombre { color: #fff; font-weight: 800; font-size: 82px; letter-spacing: .5px; }
+  #placa .busca { display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 22px; padding: 18px 22px 18px 26px;
+                  font-size: 38px; font-weight: 700; color: #1c231f; box-shadow: 0 0 0 5px #1f6b48; }
+  #placa .btn { width: 64px; height: 64px; border-radius: 14px; background: #1f6b48; display: grid; place-items: center; }
+  #placa .demo { color: #9fd8b6; font-size: 40px; font-weight: 700; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js",
+               "three/addons/": "../node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<div id="ui"></div>
+<script type="module" src="escena.js"></script>
+</body>
+</html>

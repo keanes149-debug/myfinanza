@@ -1,0 +1,6 @@
+{
+  "name": "novara-video-replica",
+  "private": true,
+  "description": "Escena 3D (three.js) del video Novara en formato 'IA en barberias'",
+  "dependencies": { "three": "0.170.0" }
+}
