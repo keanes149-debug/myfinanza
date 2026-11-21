@@ -39,7 +39,8 @@ def main():
     paso("audio", [sys.executable, "audio.py"])
     paso("video final", ["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(BUILD, "video_sin_audio.mp4"),
                          "-i", os.path.join(BUILD, "audio_final.wav"), "-map", "0:v:0", "-map", "1:a:0",
-                         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest",
+                         "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-pix_fmt", "yuv420p", "-profile:v", "high",
+                         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest",
                          "-movflags", "+faststart", SALIDA])
     info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", SALIDA],
                                      capture_output=True, text=True, check=True).stdout)
