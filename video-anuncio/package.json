@@ -1,0 +1,6 @@
+{
+  "name": "novara-video-anuncio",
+  "private": true,
+  "description": "Anuncio Novara para spas, barberias y salones (three.js)",
+  "dependencies": { "three": "0.170.0" }
+}
