@@ -1,0 +1,6 @@
+{
+  "name": "novara-video-tutorial",
+  "private": true,
+  "description": "Tutorial Novara en 7 pasos (presentador three.js)",
+  "dependencies": { "three": "0.170.0" }
+}

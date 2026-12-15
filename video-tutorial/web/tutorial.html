@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Novara · 7 pasos</title>
+<style>
+  @font-face { font-family: "DM Sans"; src: url("fuentes/DMSans.ttf"); font-weight: 100 1000; }
+  @font-face { font-family: "Anton"; src: url("fuentes/Anton-Regular.ttf"); }
+  @font-face { font-family: "Serif"; src: url("fuentes/InstrumentSerif-Italic.ttf"); font-style: italic; }
+  @font-face { font-family: "Mono"; src: url("fuentes/DMMono-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Mono"; src: url("fuentes/DMMono-Medium.ttf"); font-weight: 500; }
+  :root { --rojo: #d8452f; --tinta: #181818; --papel: #e7e2da; --gris: #8a857d; --verde: #1f6b48; --verde2: #2f9e62; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--papel); }
+  body { font-family: "DM Sans", sans-serif; color: var(--tinta); }
+  #fondo { position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.35), rgba(0,0,0,.06) 80%),
+                radial-gradient(rgba(60,50,40,.10) 1.3px, transparent 1.8px) 0 0 / 15px 15px, var(--papel); }
+  .abs { position: absolute; left: 0; top: 0; }
+  .mono { font-family: "Mono", monospace; color: var(--gris); font-size: 31px; letter-spacing: .5px; white-space: nowrap; }
+  #etq { left: 72px; top: 96px; }
+  #narr { left: 72px; top: 150px; width: 950px; font-weight: 700; font-size: 60px; line-height: 1.12; letter-spacing: -.5px; }
+  #narr span { display: inline-block; margin-right: 15px; }
+  #narr .r { font-family: "Serif"; font-style: italic; font-weight: 400; font-size: 70px; color: var(--rojo); letter-spacing: 0; }
+  #etq2 { left: 72px; top: 410px; }
+  #tit { left: 68px; top: 468px; width: 950px; height: 140px; }
+  #tit .txt { position: absolute; left: 0; top: 0; font-family: "Anton"; font-size: 122px; line-height: 1.05; letter-spacing: 1px; white-space: nowrap; }
+  #tit .txt span { display: inline-block; margin-right: 26px; }
+  #tit .txt .r { color: var(--rojo); }
+  #tit .num { position: absolute; right: 0; top: 4px; width: 104px; height: 118px; background: #141414; border-radius: 18px;
+              box-shadow: 0 10px 20px rgba(0,0,0,.25); color: #fff; font-family: "Anton"; font-size: 80px; text-align: center; line-height: 100px; }
+  #tit .dots { position: absolute; left: 0; right: 0; bottom: 9px; display: flex; justify-content: center; gap: 5px; }
+  #tit .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.3); }
+  #tit .dots i.on { background: var(--rojo); }
+
+  /* piezas */
+  .card { position: absolute; background: #fff; border-radius: 24px; box-shadow: 0 26px 50px rgba(60,40,20,.16), 0 2px 0 rgba(0,0,0,.03); }
+  .win { position: absolute; background: #fbfaf8; border-radius: 26px; overflow: hidden; box-shadow: 0 32px 64px rgba(60,40,20,.2), 0 2px 0 rgba(0,0,0,.04); }
+  .win .bar { height: 62px; background: #efece7; display: flex; align-items: center; gap: 12px; padding: 0 24px; }
+  .win .bar i { width: 16px; height: 16px; border-radius: 50%; display: block; }
+  .win .url { margin-left: 22px; flex: 1; height: 40px; border-radius: 20px; background: #fff; display: flex; align-items: center; gap: 10px;
+              padding: 0 18px; font-size: 25px; color: #555; box-sizing: border-box; border: 3px solid transparent; }
+  .tel { position: absolute; width: 380px; height: 770px; background: #121212; border-radius: 62px; box-shadow: 0 34px 60px rgba(40,25,10,.3); }
+  .tel .pant { position: absolute; inset: 14px; border-radius: 50px; overflow: hidden; background: #efeae0; }
+  .tel .isla { position: absolute; left: 50%; top: 26px; width: 110px; height: 32px; margin-left: -55px; background: #121212; border-radius: 16px; z-index: 3; }
+  .chatcab { background: var(--verde); color: #fff; padding: 70px 22px 18px; display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 28px; }
+  .chatcab .av { width: 48px; height: 48px; border-radius: 50%; background: #e1efe6; display: grid; place-items: center; }
+  .chatcab small { display: block; font-weight: 500; font-size: 20px; color: #cfe6d7; }
+  .chatbody { padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .bur { max-width: 270px; font-size: 25px; line-height: 1.25; padding: 12px 16px; border-radius: 20px; background: #fff; color: #1c231f;
+         box-shadow: 0 2px 4px rgba(0,0,0,.07); transform-origin: left top; }
+  .bur.der { align-self: flex-end; background: #d9f2e2; transform-origin: right top; border-top-right-radius: 6px; }
+  .bur.izq { align-self: flex-start; border-top-left-radius: 6px; }
+  .tipeo { display: flex; gap: 8px; padding: 18px 18px; }
+  .tipeo b { width: 11px; height: 11px; border-radius: 50%; background: #8a958f; display: block; }
+  .entrada { position: absolute; left: 14px; right: 14px; bottom: 18px; height: 64px; border-radius: 32px; background: #fff; display: flex;
+             align-items: center; padding: 0 12px 0 22px; font-size: 24px; color: #1c231f; gap: 8px; }
+  .entrada .env { margin-left: auto; width: 48px; height: 48px; border-radius: 50%; background: var(--verde); display: grid; place-items: center; flex: none; }
+  .sello { position: absolute; font-family: "Anton"; font-size: 54px; color: var(--rojo); border: 6px solid var(--rojo); border-radius: 12px;
+           padding: 2px 20px 4px; white-space: nowrap; background: rgba(255,255,255,.35); letter-spacing: 1px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; background: var(--verde); color: #fff; font-weight: 800; font-size: 32px;
+         padding: 18px 34px; border-radius: 40px; box-shadow: 0 10px 20px rgba(31,107,72,.3); white-space: nowrap; }
+  .chk { width: 46px; height: 46px; flex: none; }
+  .lista .fila { display: flex; align-items: center; gap: 16px; }
+  .anton { font-family: "Anton"; letter-spacing: .5px; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 24px; padding: 6px 14px; border-radius: 12px; white-space: nowrap; }
+  .tag.w { background: #e1efe6; color: var(--verde); }
+  .tag.m { background: #f2ead6; color: #7a5a1a; }
+  .side { position: absolute; left: 0; top: 0; bottom: 0; width: 236px; background: #f3f0eb; padding: 26px 18px; box-sizing: border-box; }
+  .side .it { font-size: 27px; font-weight: 600; color: #6d6a64; padding: 12px 16px; border-radius: 14px; margin-bottom: 6px; }
+  .side .it.on { background: var(--verde); color: #fff; }
+  .polar { position: absolute; background: #fbfaf7; padding: 18px 18px 0; box-shadow: 0 22px 40px rgba(60,40,20,.2); }
+  .polar .foto { width: 100%; overflow: hidden; position: relative; }
+  .polar .pie { font-family: "Serif"; font-style: italic; font-size: 44px; text-align: center; padding: 10px 0 14px; color: #333; }
+  .pin { position: absolute; left: 50%; top: -14px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff7a66, #c4321f); box-shadow: 0 4px 6px rgba(0,0,0,.3); }
+  .tip { position: absolute; background: #fff; border-radius: 20px; padding: 18px 26px; box-shadow: 0 20px 40px rgba(60,40,20,.16); }
+  .tip b { display: block; font-size: 36px; text-align: center; }
+  .tip span { font-family: "Mono"; font-size: 27px; color: #555; white-space: nowrap; }
+  .oscura { background: #161616; color: #fff; }
+  #cursor { width: 64px; height: 64px; z-index: 50; }
+  #onda { width: 90px; height: 90px; border-radius: 50%; border: 5px solid rgba(24,24,24,.55); z-index: 49; box-sizing: border-box; }
+  #pres { position: absolute; left: 180px; top: 960px; width: 900px; height: 960px; z-index: 40; }
+  #placa { position: absolute; inset: 0; z-index: 100; background: radial-gradient(circle at 50% 42%, #173326 0%, #0c1410 62%);
+           display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+  #placa .nombre { color: #fff; font-weight: 800; font-size: 82px; }
+  #placa .busca { display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 22px; padding: 18px 22px 18px 26px;
+                  font-size: 38px; font-weight: 700; color: #1c231f; box-shadow: 0 0 0 5px var(--verde); }
+  #placa .demo { color: #9fd8b6; font-size: 40px; font-weight: 700; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="fondo"></div>
+<div id="app"></div>
+<canvas id="pres" width="900" height="960"></canvas>
+<script type="module" src="tutorial.js"></script>
+</body>
+</html>

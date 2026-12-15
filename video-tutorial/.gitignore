@@ -1,0 +1,5 @@
+node_modules/
+build/
+web/fuentes/
+web/img/
+__pycache__/
